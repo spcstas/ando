@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANDO — Итоги года 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #070d1a;
+      --bg-2: #0f1d36;
+      --card: rgba(14, 25, 46, 0.72);
+      --border: rgba(148, 195, 255, 0.24);
+      --gold: #f0c975;
+      --silver: #d4e0f0;
+      --bronze: #d99a6c;
+      --ice: #8ec5ff;
+      --text: #f2f6ff;
+      --muted: #a6b7d4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(142, 197, 255, 0.14), transparent 40%),
+        radial-gradient(circle at 80% 0%, rgba(240, 201, 117, 0.12), transparent 35%),
+        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 55%, #091224 100%);
+      overflow-x: hidden;
+      position: relative;
+      padding: 0 16px 56px;
+    }
+
+    #snow {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Тонкая новогодняя гирлянда сверху */
+    .garland {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-around;
+      padding: 0 8px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .bulb {
+      width: 10px;
+      height: 14px;
+      border-radius: 50% 50% 45% 45%;
+      margin-top: 2px;
+      animation: twinkle 2.4s ease-in-out infinite;
+    }
+
+    .bulb:nth-child(3n+1) {
+      background: var(--gold);
+      box-shadow: 0 0 14px 3px rgba(240, 201, 117, 0.65);
+    }
+
+    .bulb:nth-child(3n+2) {
+      background: var(--ice);
+      box-shadow: 0 0 14px 3px rgba(142, 197, 255, 0.65);
+      animation-delay: 0.8s;
+    }
+
+    .bulb:nth-child(3n) {
+      background: #e6f0ff;
+      box-shadow: 0 0 14px 3px rgba(230, 240, 255, 0.6);
+      animation-delay: 1.6s;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding-top: 48px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(240, 201, 117, 0.12);
+      border: 1px solid rgba(240, 201, 117, 0.35);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 6vw, 3.1rem);
+      letter-spacing: 0.06em;
+      background: linear-gradient(180deg, #ffffff 20%, #b8d8ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 28px rgba(142, 197, 255, 0.25);
+    }
+
+    .subtitle {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.55;
+    }
+
+    /* Общая статистика */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 14px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .stat-value {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      font-weight: 700;
+      color: var(--gold);
+      text-shadow: 0 0 18px rgba(240, 201, 117, 0.28);
+    }
+
+    .stat-label {
+      margin-top: 4px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Сетка разделов */
+    .sections-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 20px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.25s ease;
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card:hover {
+      border-color: rgba(142, 197, 255, 0.45);
+    }
+
+    .card-gold {
+      border-color: rgba(240, 201, 117, 0.4);
+      background: linear-gradient(145deg, rgba(240, 201, 117, 0.08), rgba(14, 25, 46, 0.82));
+    }
+
+    .card-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+    }
+
+    .rank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rank-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .rank-item:hover {
+      transform: translateX(4px);
+      background: rgba(142, 197, 255, 0.08);
+    }
+
+    .rank-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .medal {
+      font-size: 1.25rem;
+      width: 28px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .name {
+      font-weight: 600;
+      font-size: 0.96rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .value {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--ice);
+      white-space: nowrap;
+      margin-left: 10px;
+    }
+
+    .rank-item.top-1 .value { color: var(--gold); }
+    .rank-item.top-2 .value { color: var(--silver); }
+    .rank-item.top-3 .value { color: var(--bronze); }
+
+    /* Особые номинации */
+    .awards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .award {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(142, 197, 255, 0.16);
+    }
+
+    .award-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .award-winner {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .award-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      padding: 24px 16px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .cta-row {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #0b1220;
+      background: var(--gold);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 22px rgba(240, 201, 117, 0.4);
+    }
+
+    .btn-ghost {
+      color: var(--text);
+      background: rgba(142, 197, 255, 0.12);
+      border: 1px solid rgba(142, 197, 255, 0.35);
+    }
+
+    .btn-ghost:hover {
+      box-shadow: 0 0 18px rgba(142, 197, 255, 0.25);
+    }
+
+    /* Адаптация для ПК */
+    @media (min-width: 760px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .sections-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .card-wide {
+        grid-column: 1 / -1;
+      }
+
+      .awards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow"></canvas>
+
+  <div class="garland" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  </div>
+
+  <main class="container">
+    <header class="hero">
+      <div class="badge">❄️ Новогодний выпуск</div>
+      <h1>ANDO · Итоги 2026</h1>
+      <p class="subtitle">
+        Спасибо каждому, кто заглядывал на стримы, общался и делал этот год по-настоящему тёплым. Вспоминаем лучших из лучших!
+      </p>
+    </header>
+
+    <!-- Главные цифры года -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value" data-target="320">0</div>
+        <div class="stat-label">часов в эфире</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" data-target="115">0</div>
+        <div class="stat-label">проведённых стримов</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" data-target="18400">0</div>
+        <div class="stat-label">сообщений в чате</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" data-target="384">0</div>
+	<div class="stat-label">дней с каналом</div>
+      </div>
+    </section>
+
+    <div class="sections-grid">
+      <!-- Топ донатеры -->
+      <section class="card card-gold">
+        <h2 class="card-title">🎁 Топ донатеров</h2>
+        <div class="rank-list">
+          <div class="rank-item top-1">
+            <div class="rank-left"><span class="medal">🥇</span><span class="name">свинодракон</span></div>
+            <span class="value">1410 ₽</span>
+          </div>
+          <div class="rank-item top-2">
+            <div class="rank-left"><span class="medal">🥈</span><span class="name">Аноним</span></div>
+            <span class="value">1200 ₽</span>
+          </div>
+          <div class="rank-item top-3">
+            <div class="rank-left"><span class="medal">🥉</span><span class="name">avavik</span></div>
+            <span class="value">736 ₽</span>
+          </div>
+          <div class="rank-item">
+            <div class="rank-left"><span class="medal">4</span><span class="name">Dark_Side</span></div>
+            <span class="value">274 ₽</span>
+          </div>
+          <div class="rank-item">
+            <div class="rank-left"><span class="medal">5</span><span class="name">Paradokzzzz</span></div>
+            <span class="value">30 ₽</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Часы просмотра -->
+      <section class="card">
+        <h2 class="card-title">⏳ Хранители времени</h2>
+        <div class="rank-list">
+          <div class="rank-item top-1">
+            <div class="rank-left"><span class="medal">🥇</span><span class="name">Dark_Side</span></div>
+            <span class="value">226 ч</span>
+          </div>
+          <div class="rank-item top-2">
+            <div class="rank-left"><span class="medal">🥈</span><span class="name">kreker</span></div>
+            <span class="value">136 ч</span>
+          </div>
+          <div class="rank-item top-3">
+            <div class="rank-left"><span class="medal">🥉</span><span class="name">geofrix</span></div>
+            <span class="value">121 ч</span>
+          </div>
+          <div class="rank-item">
+            <div class="rank-left"><span class="medal">4</span><span class="name">.•♫•♫•₵ɧɇŧł₭•♫•♫•.)</span></div>
+            <span class="value">79 ч</span>
+          </div>
+          <div class="rank-item">
+            <div class="rank-left"><span class="medal">5</span><span class="name">graw</span></div>
+            <span class="value">67 ч</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Самый активный в чате -->
+      <section class="card card-wide">
+        <h2 class="card-title">💬 Самые активные в чате</h2>
+        <div class="rank-list">
+          <div class="rank-item top-1">
+            <div class="rank-left"><span class="medal">👑</span><span class="name">kreker</span></div>
+            <span class="value">~7 200 сообщений</span>
+          </div>
+          <div class="rank-item top-2">
+            <div class="rank-left"><span class="medal">🥈</span><span class="name">Dark_Side</span></div>
+            <span class="value">~6 900 сообщений</span>
+          </div>
+          <div class="rank-item top-3">
+            <div class="rank-left"><span class="medal">🥉</span><span class="name">Asylzhanio</span></div>
+            <span class="value">~2 300 сообщений</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Особые номинации -->
+      <section class="card card-wide">
+        <h2 class="card-title">🏆 Особые номинации года</h2>
+        <div class="awards-grid">
+          <div class="award">
+            <div class="award-label">🍵 Дебют года</div>
+            <div class="award-winner">Enor</div>
+            <div class="award-note">Самый запоминающийся новичок, который ворвался в чат и начал активничать.</div>
+          </div>
+          <div class="award">
+            <div class="award-label">⚔️ Верный рыцарь</div>
+            <div class="award-winner">Dark_Side</div>
+            <div class="award-note">Самый длинный срок посещений — N стримов подряд</div>
+          </div>
+          <div class="award">
+            <div class="award-label">🎮 Игра года на канале</div>
+            <div class="award-winner">Minecraft | R.E.P.O</div>
+            <div class="award-note">Подарила больше всего эмоций и обсуждений</div>
+          </div>
+          <div class="award">
+            <div class="award-label">✨ Момент / клип года</div>
+            <div class="award-winner">Победа в мини игре "Столбы"</div>
+            <div class="award-note">То, что чат вспоминает иногда(Ну или сам автор)</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <p>С наступающим Новым 2027 годом! Встречаемся в чате, заваривайте вкусный чай 🎄</p>
+      <div class="cta-row">
+        <a class="btn" href="https://twitch.tv/its__ando" target="_blank" rel="noopener">Перейти на Twitch</a>
+        <a class="btn btn-ghost" href="https://t.me/kultistychaya" target="_blank" rel="noopener">ТГК «Культисты чая»</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Плавное появление карточек
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.card').forEach((card) => observer.observe(card));
+
+    // Анимация счётчиков
+    document.querySelectorAll('.stat-value').forEach((el) => {
+      const target = Number(el.dataset.target);
+      const duration = 1200;
+      const start = performance.now();
+
+      function tick(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(target * eased).toLocaleString('ru-RU');
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    });
+
+    // Снегопад на canvas
+    const canvas = document.getElementById('snow');
+    const ctx = canvas.getContext('2d');
+    let flakes = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initFlakes() {
+      const count = Math.min(90, Math.floor(window.innerWidth / 14));
+      flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.4 + 0.8,
+        speedY: Math.random() * 0.9 + 0.35,
+        speedX: Math.random() * 0.5 - 0.25,
+        alpha: Math.random() * 0.55 + 0.25
+      }));
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const f of flakes) {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(220, 236, 255, ${f.alpha})`;
+        ctx.fill();
+
+        f.y += f.speedY;
+        f.x += f.speedX + Math.sin(f.y * 0.01) * 0.2;
+
+        if (f.y > canvas.height + 5) {
+          f.y = -5;
+          f.x = Math.random() * canvas.width;
+        }
+        if (f.x > canvas.width + 5) f.x = -5;
+        if (f.x < -5) f.x = canvas.width + 5;
+      }
+      requestAnimationFrame(drawSnow);
+    }
+
+    window.addEventListener('resize', () => {
+      resize();
+      initFlakes();
+    });
+
+    resize();
+    initFlakes();
+    drawSnow();
+  </script>
+</body>
+</html>
